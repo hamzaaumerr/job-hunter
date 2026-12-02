@@ -502,7 +502,7 @@ with tab_skills:
                     "(one Groq request per job). If your plan's rate limit is reached, the app "
                     "waits automatically and then continues."
                 )
-                if st.button(f"🔍 Find skills with AI ({len(todo)} job"):
+                if st.button(f"🔍 Find skills with AI {len(todo)} job"):
                     ready, err = ai_ready()
                     if err:
                         st.error(err)
