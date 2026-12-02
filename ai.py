@@ -1,19 +1,3 @@
-"""Groq helpers.
-
-- list_models       : fetch the chat models available to the user's API key
-- suggest_search    : job-title keywords from a short description and/or resume
-- write_application : cover letter or application email based on the resume
-- find_skills       : the AI reads one job posting and lists the skills it asks for
-- match_resume      : the AI checks which of those skills the resume shows
-- cv_advice         : CV advice from the skills-in-demand data
-
-Works with reasoning models (e.g. gpt-oss): no strict JSON mode is used and
-the token budget leaves room for thinking.
-
-Every request goes through _chat, which reads Groq's own rate-limit headers and
-waits (or retries after a 429) so the app stays inside the user's plan limits.
-"""
-
 from __future__ import annotations
 
 import json

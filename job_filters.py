@@ -1,10 +1,3 @@
-"""Free, local job post processing. No API calls happen in this file.
-
-- classify_level: Intern / Junior / Mid / Senior / Not specified
-- detect_remote:  True/False from JobSpy flag + text clues
-- format_salary:  human readable salary string
-- apply_filters:  level, remote, exclude words, max age
-"""
 from __future__ import annotations
 
 import math
@@ -36,7 +29,6 @@ _FRESHER_DESC = re.compile(
     r"(?:required|needed)|entry[\s-]?level)\b",
     re.I,
 )
-# "3 years", "3+ years", "2-4 years", "2 to 4 yrs"
 _YEARS = re.compile(
     r"(?<![\d.])(\d{1,2})\s*(?:\+|plus)?\s*"
     r"(?:(?:-|–|—|to)\s*(\d{1,2})\s*\+?\s*)?(?:years?|yrs?)\b",

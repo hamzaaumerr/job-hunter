@@ -1,5 +1,3 @@
-"""Job Hunter - Indeed job search, skills in demand, and AI-written applications (Groq)."""
-
 from __future__ import annotations
 
 import hashlib
@@ -37,9 +35,9 @@ defaults = {
     "exclude_words": "",
     "per_term": 30,
     "resume_text": "",
-    "job_skills_v4": {},  # job_url -> skills the AI found in that posting
-    "resume_match": {},  # (resume hash, skill) -> does the resume show it
-    "skills_notice": [],  # messages to show after the page refreshes (errors, partial runs)
+    "job_skills_v4": {},
+    "resume_match": {},
+    "skills_notice": [],
     "raw_df": None,
     "errors": [],
     "letters": {},
@@ -59,7 +57,7 @@ def get_api_key() -> str:
         return key
     try:
         key = str(st.secrets.get("GROQ_API_KEY", "") or "")
-    except Exception:  # no secrets file
+    except Exception:
         key = ""
     return key or os.environ.get("GROQ_API_KEY", "")
 
@@ -114,7 +112,7 @@ def resume_matches(skill_names: list, resume: str) -> set:
                     has = ai.match_resume(ready[0], ready[1], resume, todo)
                 for x in todo:
                     cache[(rh, sk.normalize(x))] = x in has
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 st.caption(
                     "The AI could not read your resume this time "
                     f"({str(exc)[:80]}), so plain text matching is used."
@@ -165,8 +163,7 @@ def cb_suggest():
             "success",
             "Keywords and filters updated. Review them, then search.",
         )
-    except Exception as exc:  # noqa: BLE001
-        # ValueError = our own readable message (bad AI output); anything else is a Groq/API error
+    except Exception as exc:
         st.session_state.ai_msg = (
             "error",
             str(exc) if isinstance(exc, ValueError) else groq_error(exc),
@@ -253,7 +250,7 @@ with st.sidebar:
                     st.session_state.model_err = (
                         "No chat models were returned for this key."
                     )
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 st.session_state.model_err = groq_error(exc)
 
     if st.session_state.model_err:
@@ -323,7 +320,6 @@ if raw_df.empty:
     )
     st.stop()
 
-# filters are applied to stored results, so changing them does not re-scrape
 filtered = jf.apply_filters(
     raw_df,
     levels=st.session_state.levels,
@@ -434,7 +430,7 @@ with tab_jobs:
                             kind,
                             note,
                         )
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     st.error(groq_error(exc))
 
         text = st.session_state.letters.get(lkey)
@@ -467,7 +463,7 @@ with tab_skills:
     for (
         kind,
         msg,
-    ) in st.session_state.skills_notice:  # left over from the run that just ended
+    ) in st.session_state.skills_notice:
         getattr(st, kind)(msg)
     st.session_state.skills_notice = []
 
@@ -532,8 +528,8 @@ with tab_skills:
                                     on_wait=on_wait,
                                 )
                             except ValueError:
-                                failed += 1  # unreadable answer: skip this job
-                            except Exception as exc:  # noqa: BLE001
+                                failed += 1
+                            except Exception as exc:
                                 notices.append(("error", groq_error(exc)))
                                 stopped = True
                                 break
@@ -548,7 +544,7 @@ with tab_skills:
                                 )
                             )
                         st.session_state.skills_notice = notices
-                        st.rerun()  # redraw: counts, message and button now match the cache
+                        st.rerun()
             else:
                 st.success(f"All {len(pool)} job analysed.")
                 if st.button("🔄 Analyse again with the current model"):
@@ -556,7 +552,6 @@ with tab_skills:
                         cache.pop(u, None)
                     st.rerun()
 
-            # jobs with no skills at all are not counted, so they cannot skew the percentages
             lists_all = [cache[u] for u in pool["job_url"] if u in cache]
             lists = [l for l in lists_all if l]
             empty_n = len(lists_all) - len(lists)
@@ -664,7 +659,7 @@ with tab_skills:
                                     payload,
                                     n_jobs,
                                 )
-                        except Exception as exc:  # noqa: BLE001
+                        except Exception as exc:
                             st.error(groq_error(exc))
                 if st.session_state.advice.get(akey):
                     st.markdown(st.session_state.advice[akey])
