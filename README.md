@@ -2,7 +2,7 @@
 A Streamlit app that searches Indeed for jobs, finds which skills the postings ask for and uses a [Groq](https://groq.com/) LLM to write cover letters and application emails from your resume.
 
 ## Live Demo
-[https://job-hunter.streamlit.app/](https://job-hunter.streamlit.app/)
+[https://ai-job-hunting.streamlit.app/](https://ai-job-hunting.streamlit.app/)
 
 No setup needed. Enter your own Groq API key in the sidebar and run it in the browser. Indeed blocks cloud servers more often than home connections, so for reliable searches run the app locally (see Setup).
 
